@@ -1,0 +1,5 @@
+{
+  "notifyOnIdle": true,
+  "notifyChildSessions": false,
+  "focusAfterAction": true
+}

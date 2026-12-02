@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@opencode-ai/plugin": "1.4.6",
+    "@modelcontextprotocol/sdk": "^1.26.0"
+  }
+}

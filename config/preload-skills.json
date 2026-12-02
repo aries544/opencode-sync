@@ -1,0 +1,20 @@
+{
+  "skills": ["caveman"],
+  "fileTypeSkills": {
+    ".ps1": ["caveman"]
+  },
+  "pathPatterns": {},
+  "contentTriggers": {
+    "diagram": ["archify"]
+  },
+  "groups": {
+    "token-saving": ["caveman"]
+  },
+  "maxTokens": 8000,
+  "useMinification": "standard",
+  "showToasts": true,
+  "enableTools": true,
+  "analytics": true,
+  "persistAfterCompaction": true,
+  "injectionMethod": "systemPrompt"
+}

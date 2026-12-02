@@ -1,0 +1,22 @@
+﻿{
+    "schema":  1,
+    "updatedAt":  "2026-12-02T10:07:07.9050668-05:00",
+    "opencodeVersion":  "opencode v2.4.3",
+    "nodeVersion":  "v26.12.1",
+    "requiredTools":  [
+                          "opencode",
+                          "node",
+                          "npm",
+                          "git",
+                          "python",
+                          "semgrep",
+                          "codebase-memory-mcp"
+                      ],
+    "authProviders":  [
+                          "Google",
+                          "Nvidia",
+                          "OpenCode (API key)",
+                          "OpenCode (Default)",
+                          "OpenCode Go (API key)"
+                      ]
+}

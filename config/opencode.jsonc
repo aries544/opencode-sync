@@ -1,0 +1,80 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+      }
+    },
+    "mssql": {
+      "type": "local",
+      "command": [
+        "mssql_mcp_server"
+      ],
+      "enabled": false,
+      "environment": {
+        "MSSQL_HOST": "{env:MSSQL_HOST}",
+        "MSSQL_DATABASE": "{env:MSSQL_DATABASE}",
+        "MSSQL_USER": "{env:MSSQL_USER}",
+        "MSSQL_PASSWORD": "{env:MSSQL_PASSWORD}",
+        "MSSQL_DRIVER": "ODBC Driver 17 for SQL Server"
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true
+    },
+    "semgrep": {
+      "type": "local",
+      "command": [
+        "semgrep",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "codebase-memory-mcp": {
+      "type": "local",
+      "command": [
+        "codebase-memory-mcp"
+      ],
+      "enabled": true
+    }
+  },
+  "plugins": [
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "cc-safety-net@2.6.16",
+    {
+      "package": "./plugin/opencode-tool-search",
+      "options": {
+        "alwaysLoad": [
+          "read",
+          "write",
+          "edit",
+          "glob",
+          "grep",
+          "skill",
+          "shell",
+          "subagent",
+          "question",
+          "webfetch",
+          "websearch",
+          "execute",
+          "context7_query-docs",
+          "context7_resolve-library-id",
+          "opencode_list_mcp_resources",
+          "opencode_read_mcp_resource",
+          "loaded_skills"
+        ]
+      }
+    },
+    "./plugin/opencode-plugin-preload-skills",
+    "@dietrichgebert/ponytail@5.3.2"
+  ]
+}

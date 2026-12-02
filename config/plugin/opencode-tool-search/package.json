@@ -1,0 +1,6 @@
+{
+  "name": "opencode-tool-search-local",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js"
+}

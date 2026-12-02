@@ -1,0 +1,21 @@
+# Dependencias y temporales
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+
+# Backups y estado runtime
+*.bak
+*.bak-*
+service.json
+opencode-notifier-state.json
+
+# Secretos y bases de datos (nunca versionar)
+auth.json
+auth_*.json
+account.json
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm

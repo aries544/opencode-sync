@@ -1,0 +1,6 @@
+{
+  "name": "opencode-plugin-preload-skills-local",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js"
+}

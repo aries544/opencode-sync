@@ -1,0 +1,42 @@
+{
+  "opencodeFiles": [
+    "AGENTS.md",
+    "opencode.jsonc",
+    "preload-skills.json",
+    "package.json",
+    "cli.json",
+    "tui.json",
+    "opencode-notify.json",
+    ".caveman-active",
+    ".ponytail-active",
+    ".caveman-opencode-ownership.json"
+  ],
+  "opencodeDirs": [
+    "agents",
+    "commands",
+    "skills",
+    "plugin",
+    "plugins"
+  ],
+  "excludeDirs": [
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    ".git",
+    ".trash"
+  ],
+  "excludeFiles": [
+    "*.bak",
+    "*.bak-*",
+    "*.pyc",
+    "auth.json",
+    "auth_*.json",
+    "account.json",
+    ".env",
+    ".env.*",
+    "*.db",
+    "*.db-wal",
+    "*.db-shm"
+  ],
+  "includeAgentsSkills": true
+}
