@@ -34,10 +34,17 @@ La lista exacta vive en `sync-config.json` (lista blanca):
 ## Primera vez en el PC de Casa
 
 1. **Instalar herramientas base** (si aún no las tienes):
-   - Git, Node.js (incluye npm), Python
-   - OpenCode: `npm install -g opencode-ai`
-   - `semgrep` (con `%USERPROFILE%\.local\bin` en el `PATH`)
-   - `codebase-memory-mcp` (con `%LOCALAPPDATA%\Programs\codebase-memory-mcp` en el `PATH`)
+
+   | Herramienta | Mínimo seguro | Comando / Nota |
+   |---|---|---|
+   | **Git** | ≥ `2.30` | `winget install Git.Git` |
+   | **Node.js + npm** | Node ≥ `20` LTS / npm ≥ `10` | `winget install OpenJS.NodeJS.LTS` |
+   | **Python** | ≥ `3.10` | `winget install Python.Python.3` *(solo librería estándar)* |
+   | **OpenCode** | **Exacta** según `env-manifest.json` (ej. `2.4.3`) | `npm install -g @opencode/cli@2.4.3` |
+   | **semgrep** | Reciente con soporte `semgrep mcp` | Asegurar `%USERPROFILE%\.local\bin` en el `PATH` |
+   | **codebase-memory-mcp** | ≥ `0.10.x` | Asegurar `%LOCALAPPDATA%\Programs\codebase-memory-mcp` en el `PATH` |
+
+   > Git, Node.js/npm y Python no necesitan coincidir exactamente con la versión del trabajo; solo **OpenCode (`@opencode/cli`)** conviene mantenerlo alineado con la versión registrada en `env-manifest.json`.
 2. **Clonar este repositorio privado**:
    ```powershell
    git clone <URL-DE-TU-REPO-PRIVADO> "$env:USERPROFILE\opencode-sync"

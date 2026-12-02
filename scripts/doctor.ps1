@@ -85,8 +85,14 @@ Write-Host "========================================" -ForegroundColor Cyan
 # 1. Herramientas y versiones
 Write-Host "`n=== 1. HERRAMIENTAS Y VERSIONES ===" -ForegroundColor Cyan
 
+$expectedOcSemver = ""
+if ($manifest -and $manifest.PSObject.Properties['opencodeVersion'] -and $manifest.opencodeVersion -match '(\d+\.\d+\.\d+)') {
+    $expectedOcSemver = $Matches[1]
+}
+$ocInstallHint = if ($expectedOcSemver) { "npm install -g @opencode/cli@$expectedOcSemver" } else { "npm install -g @opencode/cli" }
+
 $toolHints = @{
-    "opencode"            = "npm install -g opencode-ai"
+    "opencode"            = $ocInstallHint
     "node"                = "winget install OpenJS.NodeJS.LTS"
     "npm"                 = "Incluido con Node.js"
     "git"                 = "winget install Git.Git"
@@ -111,8 +117,8 @@ foreach ($tool in $tools) {
     if ($tool -eq "opencode") {
         $localVer = ((& opencode --version 2>$null) -join " ").Trim()
         $global:LASTEXITCODE = 0
-        if ($manifest -and $manifest.opencodeVersion -and $localVer -ne $manifest.opencodeVersion) {
-            Write-CheckWarn "opencode instalado ($localVer), esperado $($manifest.opencodeVersion)"
+        if ($manifest -and $manifest.PSObject.Properties['opencodeVersion'] -and $manifest.opencodeVersion -and $localVer -ne $manifest.opencodeVersion) {
+            Write-CheckWarn "opencode instalado ($localVer), esperado $($manifest.opencodeVersion) -> $ocInstallHint"
         } else {
             Write-CheckOk "opencode ($localVer)"
         }
