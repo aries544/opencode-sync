@@ -1,22 +1,22 @@
 {
-  "schema": 1,
-  "updatedAt": "2026-12-02T15:05:05.9814556-05:00",
-  "opencodeVersion": "opencode v2.4.3",
-  "nodeVersion": "v26.12.1",
-  "requiredTools": [
-    "opencode",
-    "node",
-    "npm",
-    "git",
-    "python",
-    "semgrep",
-    "codebase-memory-mcp"
-  ],
-  "authProviders": [
-    "Google",
-    "Nvidia",
-    "OpenCode (API key)",
-    "OpenCode (Default)",
-    "OpenCode Go (API key)"
-  ]
+    "schema":  1,
+    "updatedAt":  "2026-12-02T15:07:29.6334835-05:00",
+    "opencodeVersion":  "opencode v2.4.3",
+    "nodeVersion":  "v26.12.1",
+    "requiredTools":  [
+                          "opencode",
+                          "node",
+                          "npm",
+                          "git",
+                          "python",
+                          "semgrep",
+                          "codebase-memory-mcp"
+                      ],
+    "authProviders":  [
+                          "Google",
+                          "Nvidia",
+                          "OpenCode (API key)",
+                          "OpenCode (Default)",
+                          "OpenCode Go (API key)"
+                      ]
 }

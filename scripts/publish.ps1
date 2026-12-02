@@ -210,7 +210,7 @@ if ($cfg.includeAgentsSkills -and (Test-Path $SkillsSrc)) {
     Invoke-MirrorDir -Source $SkillsSrc -Destination $SkillsDst -ExcludeDirs $cfg.excludeDirs -ExcludeFiles $cfg.excludeFiles
 }
 
-# 2. Actualizar env-manifest.json (sin datos sensibles)
+# 2. Preparar datos de env-manifest.json (sin datos sensibles)
 $ocVersion = ""
 if (Get-Command opencode -ErrorAction SilentlyContinue) {
     $ocVersion = ((& opencode --version 2>$null) -join " ").Trim()
@@ -221,16 +221,24 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
     $nodeVersion = ((& node --version 2>$null) -join " ").Trim()
     $global:LASTEXITCODE = 0
 }
+$requiredTools = @("opencode", "node", "npm", "git", "python", "semgrep", "codebase-memory-mcp")
+$authProviders = @(Get-AuthProviderNames)
 
-$manifest = [ordered]@{
-    schema          = 1
-    updatedAt       = (Get-Date).ToString("o")
-    opencodeVersion = $ocVersion
-    nodeVersion     = $nodeVersion
-    requiredTools   = @("opencode", "node", "npm", "git", "python", "semgrep", "codebase-memory-mcp")
-    authProviders   = @(Get-AuthProviderNames)
+$manifestChanged = $true
+if (Test-Path $ManifestPath) {
+    try {
+        $prev = Get-Content -Path $ManifestPath -Raw | ConvertFrom-Json
+        $sameOc = ($prev.opencodeVersion -eq $ocVersion)
+        $sameNode = ($prev.nodeVersion -eq $nodeVersion)
+        $sameTools = ((@($prev.requiredTools) -join "|") -eq ($requiredTools -join "|"))
+        $sameAuth = ((@($prev.authProviders) -join "|") -eq ($authProviders -join "|"))
+        if ($sameOc -and $sameNode -and $sameTools -and $sameAuth) {
+            $manifestChanged = $false
+        }
+    } catch {
+        $manifestChanged = $true
+    }
 }
-$manifest | ConvertTo-Json -Depth 4 | Set-Content -Path $ManifestPath -Encoding UTF8
 
 # 3. Guardia de seguridad (bloqueante antes de git commit)
 $findings = @(Test-SecurityGuard -Roots @($ConfigDst, $SkillsDst))
@@ -241,9 +249,27 @@ if ($findings.Count -gt 0) {
 }
 Write-Host "[OK] Guardia de seguridad limpio." -ForegroundColor Green
 
-# 4. Git status, commit y push
+# 4. Git status, actualizar manifiesto solo si hubo cambios reales, commit y push
 Push-Location $RepoRoot
 try {
+    $statusBeforeManifest = & git status --porcelain
+    if (-not $statusBeforeManifest -and -not $manifestChanged) {
+        Write-Host "`nSin cambios para publicar." -ForegroundColor Yellow
+        exit 0
+    }
+
+    $manifest = [ordered]@{
+        schema          = 1
+        updatedAt       = (Get-Date).ToString("o")
+        opencodeVersion = $ocVersion
+        nodeVersion     = $nodeVersion
+        requiredTools   = $requiredTools
+        authProviders   = $authProviders
+    }
+    $jsonLf = (($manifest | ConvertTo-Json -Depth 4) -replace "`r`n", "`n") + "`n"
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($ManifestPath, $jsonLf, $utf8NoBom)
+
     $status = & git status --porcelain
     if (-not $status) {
         Write-Host "`nSin cambios para publicar." -ForegroundColor Yellow
